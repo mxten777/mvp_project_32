@@ -28,10 +28,12 @@ function Navigation() {
 
   return (
     <nav className="w-full bg-white dark:bg-zinc-900 shadow fixed top-0 left-0 z-50 transition-colors duration-300">
-      <div className="max-w-md mx-auto flex items-center justify-between px-4 py-2 relative">
-  <Link to="/" className="text-blue-700 font-extrabold text-2xl sm:text-3xl tracking-tight" onClick={handleMenuClose}>복지용품 대여</Link>
+      <div className="max-w-screen-lg mx-auto flex items-center justify-between px-4 py-2 relative">
+        <div className="flex-1 flex items-center">
+          <Link to="/" className="text-blue-700 font-extrabold text-2xl sm:text-3xl tracking-tight whitespace-nowrap" onClick={handleMenuClose}>복지용품 대여</Link>
+        </div>
         {/* 데스크탑 메뉴 */}
-        <div className="hidden sm:flex gap-2 items-center">
+        <div className="hidden sm:flex gap-4 items-center ml-8">
           <Link to="/" className={`px-3 py-1 rounded ${pathname === '/' ? 'bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-100' : 'text-gray-600 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-zinc-800'}`}>대여목록</Link>
           <Link to="/history" className={`px-3 py-1 rounded ${pathname === '/history' ? 'bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-100' : 'text-gray-600 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-zinc-800'}`}>내 대여내역</Link>
           <Link to="/admin" className={`px-3 py-1 rounded ${pathname === '/admin' ? 'bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-100' : 'text-gray-600 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-zinc-800'}`}>관리자</Link>
