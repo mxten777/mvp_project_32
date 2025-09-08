@@ -1,5 +1,12 @@
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { db } from './firebase';
+import { collection, addDoc, onSnapshot, query, orderBy, updateDoc, doc, deleteDoc, serverTimestamp, getDocs } from 'firebase/firestore';
+import Toast from './components/Toast';
+import Button from './components/Button';
+import Input from './components/Input';
+import Card from './components/Card';
+import Modal from './components/Modal';
 import { Routes, Route, Link, useNavigate } from 'react-router-dom';
 import RentalHistory from './RentalHistory';
 import AdminPage from './AdminPage';
@@ -16,6 +23,7 @@ function MainPage({ onAddRental }) {
   const [selectedItem, setSelectedItem] = useState(null);
   const [form, setForm] = useState({ name: '', phone: '', period: '' });
   const [submitted, setSubmitted] = useState(false);
+  const [toast, setToast] = useState({ open: false, message: '', icon: null });
   const navigate = useNavigate();
   const openModal = (item) => {
     setSelectedItem(item);
@@ -38,15 +46,17 @@ function MainPage({ onAddRental }) {
       onAddRental({
         id: Date.now(),
         item: selectedItem.name,
+        name: form.name,
         date: new Date().toISOString().slice(0, 10),
         period: form.period,
         status: '승인 대기',
       });
+      setToast({ open: true, message: '신청이 완료되었습니다!', icon: '✅' });
     }
   };
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-50 to-gray-100 flex flex-col items-center py-4 sm:py-8">
-      <header className="mb-8 w-full sm:max-w-xl flex flex-col items-center px-2 sm:px-0">
+    <main className="min-h-screen flex flex-col items-center py-4 sm:py-8" aria-label="메인 콘텐츠">
+      <header className="mb-8 w-full sm:max-w-xl flex flex-col items-center px-2 sm:px-0" role="banner">
         <div className="w-full bg-white/80 border border-blue-100 rounded-2xl shadow-md px-4 py-6 flex flex-col items-center">
           <h1 className="text-2xl sm:text-4xl font-extrabold text-blue-700 mb-3 tracking-tight drop-shadow text-center leading-tight whitespace-pre-line">
             복지용품·공유 물품{`\n`}대여 서비스
@@ -56,11 +66,11 @@ function MainPage({ onAddRental }) {
           </p>
         </div>
       </header>
-      <main className="w-full sm:max-w-md bg-white rounded-2xl shadow-xl p-3 sm:p-6 border border-blue-100 mx-2 sm:mx-0">
-        <h2 className="text-lg sm:text-xl font-semibold mb-4">대여 가능 물품 목록</h2>
-        <ul className="divide-y divide-blue-50">
+      <Card className="w-full sm:max-w-md mx-2 sm:mx-0 p-3 sm:p-4">
+        <h2 className="text-lg sm:text-xl font-semibold mb-3">대여 가능 물품 목록</h2>
+        <ul className="space-y-3">
           {items.map(item => (
-            <li key={item.id} className="flex flex-col gap-1 py-3 px-1 sm:py-4 sm:px-2 hover:bg-blue-50 rounded-lg transition">
+            <li key={item.id} className="flex flex-col gap-0.5 py-2 px-1 sm:py-2 sm:px-2 bg-transparent hover:bg-blue-50 dark:hover:bg-zinc-800 rounded-xl transition">
               <span className="font-bold text-base sm:text-lg flex items-center gap-2">
                 {item.name}
                 {item.available ? <span className="inline-block w-2 h-2 bg-green-400 rounded-full" /> : <span className="inline-block w-2 h-2 bg-red-300 rounded-full" />}
@@ -69,60 +79,120 @@ function MainPage({ onAddRental }) {
               <span className={item.available ? 'text-green-600 font-semibold' : 'text-red-400 font-semibold'}>
                 {item.available ? '대여 가능' : '대여 불가'}
               </span>
-              <button
-                className={`mt-2 px-3 py-2 sm:px-4 rounded-lg shadow font-medium transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-blue-300 text-sm sm:text-base ${item.available ? 'bg-blue-600 hover:bg-blue-700 active:scale-95' : 'bg-gray-300 cursor-not-allowed'}`}
+              <Button
+                className="mt-2 text-sm sm:text-base w-full max-w-xs self-center"
                 disabled={!item.available}
                 onClick={() => openModal(item)}
               >
                 대여 신청
-              </button>
+              </Button>
             </li>
           ))}
         </ul>
-      </main>
-      {modalOpen && (
-        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-40 z-50 px-2">
-          <div className="bg-white rounded-2xl shadow-2xl p-3 sm:p-6 w-full max-w-sm relative border border-blue-100 animate-fadeIn">
-            <button className="absolute top-2 right-2 text-gray-400 hover:text-gray-600 text-2xl" onClick={closeModal}>&times;</button>
-            <h3 className="text-base sm:text-lg font-bold mb-2">{selectedItem?.name} 대여 신청</h3>
-            {submitted ? (
-              <div className="text-center py-8">
-                <p className="text-green-600 font-semibold mb-2">신청이 완료되었습니다!</p>
-                <button className="mt-4 px-4 py-2 bg-blue-600 text-white rounded-lg shadow hover:bg-blue-700" onClick={closeModal}>닫기</button>
-              </div>
-            ) : (
-              <form className="flex flex-col gap-3" onSubmit={handleSubmit}>
-                <label className="flex flex-col text-sm font-semibold">
-                  이름
-                  <input name="name" value={form.name} onChange={handleChange} required className="border-2 border-blue-100 rounded-lg px-2 py-1 mt-1 focus:border-blue-400 focus:ring-2 focus:ring-blue-100 transition text-sm sm:text-base" />
-                </label>
-                <label className="flex flex-col text-sm font-semibold">
-                  연락처
-                  <input name="phone" value={form.phone} onChange={handleChange} required className="border-2 border-blue-100 rounded-lg px-2 py-1 mt-1 focus:border-blue-400 focus:ring-2 focus:ring-blue-100 transition text-sm sm:text-base" placeholder="010-0000-0000" />
-                </label>
-                <label className="flex flex-col text-sm font-semibold">
-                  대여 기간(일)
-                  <input name="period" type="number" min="1" max="30" value={form.period} onChange={handleChange} required className="border-2 border-blue-100 rounded-lg px-2 py-1 mt-1 focus:border-blue-400 focus:ring-2 focus:ring-blue-100 transition text-sm sm:text-base" />
-                </label>
-                <button type="submit" className="mt-2 px-4 py-2 bg-blue-600 text-white rounded-lg shadow hover:bg-blue-700 active:scale-95 transition text-sm sm:text-base">신청하기</button>
-              </form>
-            )}
-          </div>
+      </Card>
+  <Toast open={toast.open} message={toast.message} icon={toast.icon} onClose={() => setToast({ ...toast, open: false })} />
+  <Modal open={modalOpen} onClose={closeModal}>
+        <div className="px-2 sm:px-4 py-2 sm:py-4 flex flex-col gap-2 sm:gap-4">
+          <h3 className="text-lg sm:text-xl font-extrabold text-primary mb-1 sm:mb-2 text-center tracking-tight">
+            {selectedItem?.name} <span className="font-normal text-gray-500">대여 신청</span>
+          </h3>
+          <hr className="my-1 sm:my-2 border-blue-100" />
+          {submitted ? (
+            <div className="text-center py-8">
+              <p className="text-green-600 font-semibold mb-2">신청이 완료되었습니다!</p>
+              <Button className="mt-4 w-full sm:w-auto" onClick={closeModal}>닫기</Button>
+            </div>
+          ) : (
+            <form className="flex flex-col gap-4 sm:gap-5" onSubmit={handleSubmit}>
+              <Input label="이름" name="name" value={form.name} onChange={handleChange} required inputClassName="h-11 sm:h-12 px-3" />
+              <Input label="연락처" name="phone" value={form.phone} onChange={handleChange} required placeholder="010-0000-0000" inputClassName="h-11 sm:h-12 px-3" />
+              <Input label="대여 기간(일)" name="period" type="number" min="1" max="30" value={form.period} onChange={handleChange} required inputClassName="h-11 sm:h-12 px-3" />
+              <Button type="submit" className="mt-2 h-12 text-base sm:text-lg w-full rounded-xl shadow-lg">신청하기</Button>
+            </form>
+          )}
         </div>
-      )}
-      <footer className="mt-8 text-gray-400 text-xs">© 2025 시군구 복지용품 대여 서비스</footer>
-    </div>
+      </Modal>
+  </main>
   );
+// End of MainPage
 }
 
 function App() {
   const [rentals, setRentals] = useState([]);
-  const handleAddRental = (rental) => {
-    setRentals((prev) => [rental, ...prev]);
+  const [logs, setLogs] = useState([]);
+  // Firestore: logs 실시간 구독
+  useEffect(() => {
+    const q = query(collection(db, 'logs'), orderBy('date', 'desc'));
+    const unsubscribe = onSnapshot(q, (snapshot) => {
+      setLogs(snapshot.docs.map(doc => ({ ...doc.data(), id: doc.id })));
+    });
+    return unsubscribe;
+  }, []);
+
+  // Firestore에서 대여 내역 실시간 구독
+  useEffect(() => {
+    const q = query(collection(db, 'rentals'), orderBy('date', 'desc'));
+    const unsubscribe = onSnapshot(q, (snapshot) => {
+      setRentals(snapshot.docs.map(doc => ({ ...doc.data(), id: doc.id })));
+    });
+    return unsubscribe;
+  }, []);
+
+  // Firestore에 대여 신청 추가 + 로그 기록
+  const handleAddRental = async (rental) => {
+    const docRef = await addDoc(collection(db, 'rentals'), rental);
+    await addDoc(collection(db, 'logs'), {
+      rentalId: docRef.id,
+      action: '신청',
+      detail: rental,
+      date: serverTimestamp(),
+    });
   };
-  const handleUpdateStatus = (id, status) => {
-    setRentals((prev) => prev.map(r => r.id === id ? { ...r, status } : r));
+
+
+  // Firestore: 상태 변경/수정/삭제 + 로그 기록
+  const handleUpdateStatus = async (id, statusOrObj) => {
+    const rentalRef = doc(db, 'rentals', id);
+    let logAction = '', logDetail = {}, notifMsg = '', notifType = '';
+    if (statusOrObj === "__DELETE__") {
+      // 삭제 전 기존 데이터 조회
+      const old = rentals.find(r => r.id === id);
+      await deleteDoc(rentalRef);
+      logAction = '삭제';
+      logDetail = old;
+      notifType = 'delete';
+      notifMsg = `[${old?.item}] 대여 신청이 삭제되었습니다.`;
+    } else if (typeof statusOrObj === 'object' && statusOrObj !== null) {
+      await updateDoc(rentalRef, statusOrObj);
+      logAction = '수정';
+      logDetail = { ...rentals.find(r => r.id === id), ...statusOrObj };
+      notifType = 'edit';
+      notifMsg = `[${logDetail.item}] 대여 정보가 수정되었습니다.`;
+    } else {
+      await updateDoc(rentalRef, { status: statusOrObj });
+      logAction = '상태 변경';
+      logDetail = { ...rentals.find(r => r.id === id), status: statusOrObj };
+      notifType = 'status';
+      notifMsg = `[${logDetail.item}] 대여 상태가 "${statusOrObj}"로 변경되었습니다.`;
+    }
+    // 로그 기록
+    await addDoc(collection(db, 'logs'), {
+      rentalId: id,
+      action: logAction,
+      detail: logDetail,
+      date: serverTimestamp(),
+    });
+    // 관리자 전체에게 알림 전송 (admins 컬렉션의 모든 이메일)
+    const adminsSnap = await getDocs(collection(db, 'admins'));
+    const adminEmails = adminsSnap.docs.map(doc => doc.id);
+    await Promise.all(adminEmails.map(email => addDoc(collection(db, 'notifications'), {
+      to: email,
+      type: notifType,
+      message: notifMsg,
+      date: serverTimestamp(),
+    })));
   };
+
   return (
     <>
       <Navigation />
@@ -130,7 +200,7 @@ function App() {
         <Routes>
           <Route path="/" element={<MainPage onAddRental={handleAddRental} />} />
           <Route path="/history" element={<RentalHistory rentals={rentals} />} />
-          <Route path="/admin" element={<AdminPage rentals={rentals} onUpdateStatus={handleUpdateStatus} />} />
+          <Route path="/admin" element={<AdminPage rentals={rentals} logs={logs} onUpdateStatus={handleUpdateStatus} />} />
         </Routes>
       </div>
     </>

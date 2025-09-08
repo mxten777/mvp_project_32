@@ -1,5 +1,7 @@
 import React from "react";
 import { useNavigate } from 'react-router-dom';
+import Card from './components/Card';
+import Button from './components/Button';
 
 function RentalHistory({ rentals = [] }) {
   const navigate = useNavigate();
@@ -11,11 +13,11 @@ function RentalHistory({ rentals = [] }) {
     return 'bg-gray-50 text-gray-500';
   };
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-50 to-gray-100 flex flex-col items-center py-4 sm:py-8">
-      <header className="mb-6 w-full sm:max-w-md flex flex-col items-center px-2 sm:px-0">
+    <main className="min-h-screen flex flex-col items-center py-4 sm:py-8" aria-label="내 대여내역">
+      <header className="mb-6 w-full sm:max-w-md flex flex-col items-center px-2 sm:px-0" role="banner">
         <h1 className="text-xl sm:text-2xl font-extrabold text-blue-700 mb-2 tracking-tight drop-shadow text-center">내 대여 신청 내역</h1>
       </header>
-      <main className="w-full sm:max-w-md bg-white rounded-2xl shadow-xl p-3 sm:p-6 border border-blue-100 mx-2 sm:mx-0">
+      <Card className="w-full sm:max-w-md mx-2 sm:mx-0">
         {rentals.length === 0 ? (
           <div className="text-gray-400 text-center py-12 text-base sm:text-lg">아직 신청한 대여 내역이 없습니다.<br/>원하는 물품을 신청해보세요!</div>
         ) : (
@@ -27,14 +29,15 @@ function RentalHistory({ rentals = [] }) {
                 </span>
                 <span className="text-gray-500 text-xs sm:text-sm">신청일: {rental.date}</span>
                 <span className="text-gray-500 text-xs sm:text-sm">대여 기간: {rental.period}일</span>
-                <span className={`inline-block px-2 py-1 rounded text-xs font-semibold mt-1 w-fit ${statusColor(rental.status)}`}>{rental.status}</span>
+                <Button variant="outline" className={`inline-block px-2 py-1 rounded text-xs font-semibold mt-1 w-fit cursor-default ${statusColor(rental.status)}`}
+                  disabled>{rental.status}</Button>
               </li>
             ))}
           </ul>
         )}
-      </main>
-      <footer className="mt-8 text-gray-400 text-xs">© 2025 시군구 복지용품 대여 서비스</footer>
-    </div>
+      </Card>
+      <footer className="mt-8 text-gray-400 text-xs" role="contentinfo">© 2025 시군구 복지용품 대여 서비스</footer>
+    </main>
   );
 }
 
