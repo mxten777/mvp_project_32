@@ -1,13 +1,86 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite + React</title>
+    
+    <!-- Primary Meta Tags -->
+    <title>복지용품 대여 서비스 | 시군구 공공 물품 대여 플랫폼</title>
+    <meta name="title" content="복지용품 대여 서비스 | 시군구 공공 물품 대여 플랫폼" />
+    <meta name="description" content="시군구 주민을 위한 복지용품과 공유 물품을 쉽고 빠르게 대여할 수 있는 공공 서비스 플랫폼입니다. 휠체어, 보행보조기 등 복지용품을 온라인으로 신청하세요." />
+    <meta name="keywords" content="복지용품, 대여 서비스, 공공 서비스, 휠체어 대여, 보행보조기, 시군구, 복지" />
+    <meta name="author" content="시군구청" />
+    <meta name="robots" content="index, follow" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://welfare-rental.gov.kr/" />
+    <meta property="og:title" content="복지용품 대여 서비스 | 시군구 공공 물품 대여 플랫폼" />
+    <meta property="og:description" content="시군구 주민을 위한 복지용품과 공유 물품을 쉽고 빠르게 대여할 수 있는 공공 서비스 플랫폼입니다." />
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:site_name" content="복지용품 대여 서비스" />
+    <meta property="og:locale" content="ko_KR" />
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://welfare-rental.gov.kr/" />
+    <meta property="twitter:title" content="복지용품 대여 서비스 | 시군구 공공 물품 대여 플랫폼" />
+    <meta property="twitter:description" content="시군구 주민을 위한 복지용품과 공유 물품을 쉽고 빠르게 대여할 수 있는 공공 서비스 플랫폼입니다." />
+    <meta property="twitter:image" content="/og-image.jpg" />
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#6366f1" />
+    <meta name="msapplication-TileColor" content="#6366f1" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="MVP Platform" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="application-name" content="MVP Platform" />
+    
+    <!-- PWA Icons -->
+    <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
+    <link rel="apple-touch-icon" sizes="152x152" href="/icons/icon-152x152.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-192x192.png" />
+    <link rel="apple-touch-icon" sizes="167x167" href="/icons/icon-192x192.png" />
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://welfare-rental.gov.kr/" />
+    
+    <!-- Preconnect for Performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    
+    <!-- Schema.org structured data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "GovernmentService",
+      "name": "복지용품 대여 서비스",
+      "description": "시군구 주민을 위한 복지용품과 공유 물품 대여 서비스",
+      "provider": {
+        "@type": "GovernmentOrganization",
+        "name": "시군구청"
+      },
+      "areaServed": {
+        "@type": "AdministrativeArea",
+        "name": "시군구"
+      },
+      "serviceType": "복지용품 대여",
+      "url": "https://welfare-rental.gov.kr"
+    }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-primary-600 text-white px-4 py-2 rounded-md z-50">
+      메인 콘텐츠로 건너뛰기
+    </a>
+    
+    <div id="root" role="application" aria-label="복지용품 대여 서비스"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

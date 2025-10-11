@@ -1,6 +1,5 @@
 
 import React, { useState, useEffect } from "react";
-import { useNavigate } from 'react-router-dom';
 import Button from './components/Button';
 import Input from './components/Input';
 import Card from './components/Card';
@@ -8,6 +7,8 @@ import Toast from './components/Toast';
 import Modal from './components/Modal';
 import AdminStats from './AdminStats';
 import AdminUsers from './AdminUsers';
+import PageTransition from './components/PageTransition';
+import InteractiveElement from './components/InteractiveElement';
 import { auth, googleProvider, db } from './firebase';
 import { signInWithPopup, signOut, onAuthStateChanged } from 'firebase/auth';
 import { collection, query, where, onSnapshot, orderBy, doc, getDoc } from 'firebase/firestore';
@@ -29,8 +30,6 @@ function AdminPage({ rentals = [], logs = [], onUpdateStatus }) {
   const [role, setRole] = useState(null); // super, manager 등
   const [notifications, setNotifications] = useState([]);
   const [notifOpen, setNotifOpen] = useState(false);
-  const [error, setError] = useState("");
-  const navigate = useNavigate();
 
   // 알림 실시간 구독
   useEffect(() => {
@@ -75,7 +74,7 @@ function AdminPage({ rentals = [], logs = [], onUpdateStatus }) {
     try {
       await signInWithPopup(auth, googleProvider);
     } catch (e) {
-      setError('로그인 실패: ' + e.message);
+      console.error('로그인 실패:', e.message);
     }
   };
   const handleLogout = async () => {
@@ -89,17 +88,6 @@ function AdminPage({ rentals = [], logs = [], onUpdateStatus }) {
     if (status === '반려') return 'bg-red-100 text-red-600';
     if (status === '반납 완료') return 'bg-gray-100 text-gray-500';
     return 'bg-gray-50 text-gray-500';
-  };
-
-  // 관리자 인증
-  const handleAuth = (e) => {
-    e.preventDefault();
-    if (pw === "1234") {
-      setAuthed(true);
-      setError("");
-    } else {
-      setError("비밀번호가 올바르지 않습니다.");
-    }
   };
 
   // 상세 모달 열기/닫기
@@ -193,7 +181,6 @@ function AdminPage({ rentals = [], logs = [], onUpdateStatus }) {
           {!user ? (
             <div className="flex flex-col gap-3 items-center py-12">
               <Button onClick={handleLogin} className="w-full sm:w-auto">Google 계정으로 관리자 로그인</Button>
-              {error && <div className="text-red-500 text-sm mt-2">{error}</div>}
             </div>
           ) : (
             <>

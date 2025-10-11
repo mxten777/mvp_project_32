@@ -1,0 +1,33 @@
+User-agent: *
+Allow: /
+
+# Sitemap 위치
+Sitemap: https://welfare-rental.gov.kr/sitemap.xml
+
+# 크롤링 속도 조절
+Crawl-delay: 1
+
+# 제외할 경로 (개발/관리자 페이지)
+Disallow: /admin
+Disallow: /api/
+Disallow: /dev/
+Disallow: /_next/
+Disallow: /static/
+Disallow: /.well-known/
+
+# 허용할 주요 경로
+Allow: /
+Allow: /history
+Allow: /about
+Allow: /contact
+
+# 미디어 파일 허용
+Allow: /*.css
+Allow: /*.js
+Allow: /*.png
+Allow: /*.jpg
+Allow: /*.jpeg
+Allow: /*.gif
+Allow: /*.webp
+Allow: /*.svg
+Allow: /*.ico

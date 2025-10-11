@@ -1,14 +1,38 @@
 
+@import "@fontsource/pretendard/index.css";
+@import './styles/design-system.css';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 body {
-	@apply font-sans bg-bg text-gray-900 dark:bg-bg-dark dark:text-gray-100 transition-colors duration-300;
+	font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+	background-color: var(--neutral-50);
+	color: var(--neutral-900);
+	transition: all 0.3s ease;
 }
+
+body.dark {
+	background-color: var(--neutral-900);
+	color: var(--neutral-100);
+}
+
 h1, h2, h3, h4, h5, h6 {
-	@apply font-extrabold text-primary dark:text-primary-light;
+	font-weight: 800;
+	color: var(--primary-600);
 }
+
+.dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
+	color: var(--primary-400);
+}
+
 button, .btn {
-	@apply font-semibold rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/50;
+	font-weight: 600;
+	border-radius: 0.5rem;
+	transition: all 0.2s ease;
+	outline: none;
+}
+
+button:focus, .btn:focus {
+	box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5);
 }

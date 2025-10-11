@@ -1,10 +1,8 @@
 import React from "react";
-import { useNavigate } from 'react-router-dom';
 import Card from './components/Card';
 import Button from './components/Button';
 
 function RentalHistory({ rentals = [] }) {
-  const navigate = useNavigate();
   const statusColor = status => {
     if (status === '승인 대기') return 'bg-yellow-100 text-yellow-700';
     if (status === '승인 완료') return 'bg-green-100 text-green-700';
