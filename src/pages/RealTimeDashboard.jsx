@@ -1,13 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { useRealTimeData, useRealTimeNotifications } from '../../hooks/useRealTime';
+import { useRealTimeData, useRealTimeNotifications } from '../hooks/useRealTime';
 import {
   RealTimeStatus,
   RealTimeMetricCard,
   RealTimeActivityFeed,
   SystemStatusMonitor
-} from '../RealTime/RealTimeComponents';
-import { RealTimeNotificationCenter } from '../RealTime/RealTimeNotifications';
+} from '../components/RealTime/RealTimeComponents';
+import { RealTimeNotificationCenter } from '../components/RealTime/RealTimeNotifications';
 
 /**
  * 실시간 대시보드 페이지
