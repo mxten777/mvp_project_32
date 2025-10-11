@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useDataAnalytics, useUserBehaviorAnalytics } from '../../hooks/useDataAnalytics';
+import { useDataAnalytics, useUserBehaviorAnalytics } from '../hooks/useDataAnalytics';
 import {
   TrendAnalysisChart,
   CategoryChart,
   ConversionFunnelChart,
   WeeklyPatternChart
-} from '../Analytics/AnalyticsCharts';
+} from '../components/Analytics/AnalyticsCharts';
 import {
   AnalyticsMetricCard,
   PeriodSelector,
@@ -14,7 +14,7 @@ import {
   UserSegmentAnalysis,
   InsightCard,
   AnalyticsLoadingState
-} from '../Analytics/AnalyticsDashboard';
+} from '../components/Analytics/AnalyticsDashboard';
 
 /**
  * 고급 데이터 분석 페이지
